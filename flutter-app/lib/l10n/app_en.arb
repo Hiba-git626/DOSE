@@ -1,0 +1,215 @@
+{
+  "@@locale": "en",
+  "appName": "DOSE",
+  "errNicknameTaken": "This nickname is already taken. Go back and choose another one.",
+  "sessionExpired": "Your session has expired. Please log in again.",
+  "stepTwoOfTwo": "Step 2 of 2",
+  "waitingTitle": "Almost there",
+  "waitingBadge": "Waiting",
+  "linkSentEmail": "Link sent by email",
+  "checkAgain": "Check again",
+  "resendGuardianLink": "Resend link to guardian",
+  "resendGuardianSuccess": "Your request for a new link was accepted. Ask your guardian to check their inbox and spam folder shortly.",
+  "resendGuardianWait": "Wait two minutes before requesting another link.",
+  "resendGuardianUnavailable": "This account is no longer waiting for guardian confirmation. Check its status.",
+  "stillWaiting": "Still waiting for your guardian.",
+  "scoreEyebrow": "Your cavity risk score",
+  "bandVeryLow": "Very low",
+  "bandLow": "Low",
+  "bandModerate": "Moderate",
+  "bandHigh": "High",
+  "bandVeryHigh": "Very high",
+  "biggestPieces": "The biggest pieces of your score",
+  "entryBrushing": "Brushing",
+  "entrySugar": "Sweets",
+  "entryFlossing": "Flossing",
+  "entryVisit": "Check-up",
+  "entryFamily": "Family",
+  "entryStreak": "Streak",
+  "entryLastHabit": "Last brush",
+  "entryAge": "Age",
+  "tipBrushing": "Brush twice a day and your score can drop by up to {points} points.",
+  "@tipBrushing": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipSugar": "Cut back on sweets and your score can drop by up to {points} points.",
+  "@tipSugar": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipFlossing": "Floss every day and your score can drop by up to {points} points.",
+  "@tipFlossing": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipVisit": "Book a dentist visit and your score can drop by up to {points} points.",
+  "@tipVisit": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipStreak": "Keep your brushing streak going and your score can drop by up to {points} points.",
+  "@tipStreak": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipLastHabit": "Brush every night and your score can drop by up to {points} points.",
+  "@tipLastHabit": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "tipNone": "Great work! Keep your habits going.",
+  "scoreDisclaimer": "A habit score, not a diagnosis. It updates every 30 days.",
+  "seeTonightsDose": "See tonight's dose",
+  "gaugeSemantics": "Score {score} out of 100, {band}",
+  "@gaugeSemantics": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "band": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Log in with your nickname and password.",
+  "loginButton": "Log in",
+  "loginErrorInvalid": "Wrong nickname or password.",
+  "loginErrorLocked": "Too many attempts. Try again in 15 minutes.",
+  "loginErrorNetwork": "Can't reach the server. Check your connection and try again.",
+  "loginErrorGeneric": "Something went wrong. Please try again.",
+  "waitingGuardian": "We're waiting for your parent or guardian to confirm.",
+  "quizEyebrow": "Building your shield",
+  "quizProgress": "{current} of {total}",
+  "@quizProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizNoJudgment": "No judgment. Honest answers build the right shield.",
+  "quizNext": "Next question",
+  "quizFinish": "See my score",
+  "qBrushing": "How often do you brush your teeth?",
+  "brushTwice": "Twice a day",
+  "brushOnce": "Once a day",
+  "brushFew": "A few times a week",
+  "brushRemember": "Honestly, when I remember",
+  "qSweets": "How many sweet things do you have on a normal day?",
+  "sweetsNone": "None",
+  "sweetsOne": "1",
+  "sweetsTwo": "2",
+  "sweetsThree": "3",
+  "sweetsFourPlus": "4 or more",
+  "qFlossing": "How often do you floss?",
+  "flossDaily": "Every day",
+  "flossSometimes": "Sometimes",
+  "flossNever": "Never",
+  "qCheckup": "When did you last see a dentist?",
+  "visitUnder6": "Less than 6 months ago",
+  "visit6to12": "6 to 12 months ago",
+  "visitOver12": "More than a year ago",
+  "visitNever": "Never",
+  "qFamily": "Do cavities run in your family?",
+  "familyNo": "No",
+  "familyYes": "Yes",
+  "familyUnknown": "I don't know",
+  "qStreak": "How many days in a row have you kept up your brushing?",
+  "streak7": "7 days or more",
+  "streak1to6": "1 to 6 days",
+  "streakNone": "None right now",
+  "qLastBrush": "When did you last brush your teeth?",
+  "lastToday": "Today",
+  "lastYesterday": "Yesterday",
+  "last2to6": "2 to 6 days ago",
+  "last7plus": "7 days ago or more",
+  "qBedtime": "When do you usually go to bed?",
+  "bedtimeHint": "Your reminders are timed around it.",
+  "bedtimeChange": "Change the time",
+  "stepOneOfTwo": "Step 1 of 2",
+  "consentHeading": "Before we start",
+  "consentSubheading": "Under 18? A parent or guardian confirms too.",
+  "whatDoseKeeps": "What DOSE keeps",
+  "keepsItemLogs": "Quiz answers, brushing, self-reported mood and sweets.",
+  "keepsItemNickname": "A nickname for squads, never your real name",
+  "whatDoseNeverDoes": "What DOSE never does",
+  "neverItemAds": "No ads. Your score stays private.",
+  "agreeToUse": "I agree to use DOSE",
+  "guardianLabel": "Guardian",
+  "guardianLinkHint": "The confirmation link is sent to your guardian by email only.",
+  "helpResearch": "Help the research",
+  "helpResearchHint": "Optional · Disabled for now.",
+  "languageLabel": "Language",
+  "startMyDose": "Start my dose",
+  "welcomeTagline": "Your teeth have a future. Two minutes a day keeps it bright.",
+  "plaqzorLine": "PLAQZOR grows while you sleep. Not for long.",
+  "alreadyHaveAccount": "I already have an account",
+  "comingSoon": "Coming soon",
+  "ageNotice": "For ages 10 to 19 · Made in Morocco",
+  "continueButton": "Continue",
+  "fieldRequired": "Required",
+  "accountTitle": "Your profile",
+  "accountIntro": "Tell us a little about you. We don't need your real name.",
+  "birthMonthLabel": "Birth month",
+  "birthYearLabel": "Birth year",
+  "ageNotEligible": "DOSE is for ages 10 to 19, so we can't create an account for your age.",
+  "pseudonymLabel": "Nickname",
+  "pseudonymHelper": "Not your real name. 3 to 50 characters.",
+  "pseudonymError": "Use between 3 and 50 characters.",
+  "passwordLabel": "Password",
+  "passwordHelper": "At least 8 characters.",
+  "passwordError": "The password needs at least 8 characters.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "contactSectionTitle": "How can we reach you?",
+  "contactEmail": "Email",
+  "contactPhone": "Phone",
+  "emailLabel": "Email address",
+  "phoneLabel": "Phone number",
+  "emailError": "Enter a valid email address.",
+  "phoneError": "Enter a valid phone number, for example +212600000000.",
+  "consentTitle": "Consent",
+  "consentIntro": "Before we start, we need your agreement. You can withdraw it at any time in the settings.",
+  "guardianSectionTitle": "Your parent or guardian",
+  "guardianExplanation": "You are under 18, so we will send a confirmation link to a parent or guardian. You can start once they agree.",
+  "consentRequiredBadge": "Required",
+  "consentOptionalBadge": "Optional",
+  "consentAppUseTitle": "Use of DOSE",
+  "consentAppUseBody": "I agree to use DOSE and to the collection of my brushing habits and answers, as explained in the privacy notice.",
+  "consentDentistTitle": "Share with a dentist",
+  "consentDentistBody": "A dentist can see my score and my habits. I can stop sharing at any time.",
+  "consentResearchTitle": "Research",
+  "consentResearchBody": "My data may be used, without my name, in a research study. Saying no changes nothing about how I use DOSE.",
+  "consentAppUseHint": "Accept the use of DOSE to continue.",
+  "registrationPlaceholder": "The registration will be sent here in the next step.",
+  "consentNoDiagnosis": "This score describes your habits, not the state of your teeth. Only a dentist can examine your teeth.",
+  "neverItemNoChat": "No chat or public profiles.",
+  "neverItemNoLocation": "No location tracking.",
+  "neverItemNoSale": "Your data is never sold.",
+  "backToLogin": "Back to login",
+  "guardianRefusedBody": "Your account remains inactive. Talk to your parent or guardian if you want to request a new confirmation.",
+  "guardianRefusedTitle": "Your guardian declined"
+}

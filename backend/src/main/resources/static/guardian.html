@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Le lien contient le jeton : on ne le transmet à aucun autre site. -->
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <title>DOSE</title>
+    <style>
+        :root {
+          --night: #01242b;
+          --forest: #0c5e66;
+          --emerald: #2eab9b;
+          --teal: #1b8577;
+          --mint: #8fdccf;
+          --gold: #f6c752;
+          --coral: #ff6f4f;
+          --brick: #b8402a;
+          --paper: #f9f8f4;
+          --line: #dfe8e4;
+          --muted: #3d5f64;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+          margin: 0;
+          background: var(--paper);
+          color: var(--night);
+          font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          font-size: 1.0625rem;
+          line-height: 1.55;
+        }
+        :lang(ar) body, body:lang(ar) {
+          font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+          line-height: 1.8;
+        }
+        .page { max-width: 34rem; margin-inline: auto; padding: 1rem 1.25rem 3rem; }
+
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: .5rem; font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: .02em; }
+        .brand img { width: 3rem; height: 3rem; display: block; }
+
+        .langs { display: inline-flex; border: 1.5px solid var(--night); border-radius: 999px; overflow: hidden; }
+        .langs button {
+          min-height: 44px; min-width: 44px; padding: 0 .9rem; border: 0; background: transparent; color: var(--night);
+          font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
+        }
+        .langs button[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+
+        h1 {
+          font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+          font-weight: 700; font-size: 2rem; line-height: 1.15; letter-spacing: -.3px; margin: 1.75rem 0 .75rem;
+        }
+        :lang(ar) h1 { letter-spacing: 0; line-height: 1.4; }
+        h1:focus { outline: none; }
+        h2 { font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; font-size: 1.125rem; margin: 0 0 .5rem; }
+        p { margin: 0 0 1rem; }
+        .lead { color: var(--muted); font-size: 1.125rem; }
+
+        .card { background: #fff; border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.25rem; margin: 1.25rem 0; }
+        .checks { list-style: none; margin: 0; padding: 0; }
+        .checks li { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem 0; }
+        .checks li + li { border-top: 1px solid var(--line); }
+        .checks li:first-child { padding-top: 0; }
+        .checks li:last-child { padding-bottom: 0; }
+        .tick { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--forest); display: grid; place-items: center; margin-top: .1rem; }
+        .tick svg { width: 1rem; height: 1rem; }
+        :lang(ar) .tick svg.chev, [dir="rtl"] .flip { transform: scaleX(-1); }
+
+        .note { color: var(--muted); font-size: .95rem; }
+
+        .actions { display: grid; gap: .75rem; margin-top: 1.5rem; }
+        .btn {
+          min-height: 56px; border-radius: 999px; padding: 0 1.5rem; cursor: pointer; width: 100%;
+          font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700;
+          border: 2px solid var(--night);
+        }
+        :lang(ar) .btn { font-family: inherit; }
+        .btn-primary { background: var(--night); color: var(--paper); }
+        .btn-secondary { background: transparent; color: var(--night); }
+        .btn-danger { background: var(--brick); border-color: var(--brick); color: #fff; }
+        .btn[disabled] { opacity: .55; cursor: progress; }
+        .btn:focus-visible, .langs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 5px var(--night); }
+
+        .alert { background: #fff1ed; border: 1.5px solid var(--brick); color: #7d2616; border-radius: 1rem; padding: .75rem 1rem; margin-top: 1rem; font-weight: 500; }
+
+        .status-icon { width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; margin-top: 1.75rem; }
+        .status-icon svg { width: 2rem; height: 2rem; }
+        .status-icon + h1 { margin-top: 1rem; }
+        .ok { background: var(--forest); }
+        .no { background: var(--night); }
+        .warn { background: var(--gold); }
+
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div class="brand"><img src="guardian/dose_logo.png" alt="" width="48" height="48"><span>DOSE</span></div>
+        <div class="langs" role="group" aria-label="Langue / اللغة / Language">
+            <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+            <button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+            <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Demande -->
+        <section data-state="ask">
+            <h1 tabindex="-1" data-i18n="askTitle"></h1>
+            <p class="lead" data-i18n="askLead"></p>
+            <div class="card">
+                <h2 data-i18n="allowHeading"></h2>
+                <p class="lead" data-i18n="childPseudoLabel"></p>
+                <ul class="checks">
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet1"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet2"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet3"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet4"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet5"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet6"></span></li>
+                    <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span data-i18n="bullet7"></span></li>
+                </ul>
+                <p class="note" data-i18n="legalNote"></p>
+            </div>
+            <p class="note" data-i18n="askNote"></p>
+            <div id="askError" class="alert" role="alert" hidden></div>
+            <div class="actions">
+                <button type="button" class="btn btn-primary" id="allowBtn" data-i18n="allow"></button>
+                <button type="button" class="btn btn-secondary" id="refuseBtn" data-i18n="refuse"></button>
+            </div>
+        </section>
+
+        <!-- 2. Confirmation du refus (définitif : le lien est à usage unique) -->
+        <section data-state="confirmRefuse" hidden>
+            <h1 tabindex="-1" data-i18n="refuseTitle"></h1>
+            <p class="lead" data-i18n="refuseBody"></p>
+            <div id="refuseError" class="alert" role="alert" hidden></div>
+            <div class="actions">
+                <button type="button" class="btn btn-danger" id="refuseYesBtn" data-i18n="refuseYes"></button>
+                <button type="button" class="btn btn-secondary" id="backBtn" data-i18n="back"></button>
+            </div>
+        </section>
+
+        <!-- 3. Accord enregistré -->
+        <section data-state="doneYes" hidden>
+            <div class="status-icon ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h1 tabindex="-1" data-i18n="yesTitle"></h1>
+            <p class="lead" data-i18n="yesBody"></p>
+        </section>
+
+        <!-- 4. Refus enregistré -->
+        <section data-state="doneNo" hidden>
+            <div class="status-icon no" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f9f8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+            <h1 tabindex="-1" data-i18n="noTitle"></h1>
+            <p class="lead" data-i18n="noBody"></p>
+        </section>
+
+        <!-- 5. Lien inconnu, expiré ou déjà utilisé -->
+        <section data-state="invalid" hidden>
+            <div class="status-icon warn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#01242b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v7M12 17.5v.5"/></svg></div>
+            <h1 tabindex="-1" data-i18n="invalidTitle"></h1>
+            <p class="lead" data-i18n="invalidBody"></p>
+        </section>
+    </main>
+</div>
+
+<script>
+    (function () {
+      'use strict';
+
+      // Même origine que l'API Spring Boot (la page est servie par le serveur : pas de CORS).
+      var API_BASE = '/api/v1';
+
+      var STRINGS = {
+        fr: {
+          pageTitle: 'DOSE – Confirmation du parent ou tuteur',
+          askTitle: 'Un adolescent souhaite utiliser DOSE',
+          askLead: 'Un adolescent de moins de 18 ans a créé un compte DOSE et a indiqué votre contact. Son compte reste inactif tant que vous n\u2019avez pas répondu.',
+          childPseudoLabel: 'Pseudo de l’adolescent : {pseudo}',
+          allowHeading: 'Ce que vous autorisez',
+          bullet1: 'Données collectées : pseudo, mois et année de naissance, adresse e-mail de l’adolescent et du tuteur, réponses aux questionnaires, habitudes de brossage, humeur déclarée et consommation de sucreries.',
+          bullet2: 'DOSE aide à suivre des habitudes de santé bucco-dentaire. Le score est indicatif : il ne constitue pas un diagnostic et l’application ne diagnostique aucune maladie.',
+          bullet3: 'Les données d’activité sont associées à un identifiant aléatoire. Les informations d’identité sont conservées séparément et protégées.',
+          bullet4: 'Sont exclus : publicité, chat, profil public, suivi de localisation et vente des données.',
+          bullet5: 'Aucun partage avec un dentiste sans saisie d’un code de cabinet par l’adolescent et son accord distinct. Le dentiste peut alors voir le score et son évolution, le brossage des 7 derniers jours, les habitudes des 8 dernières semaines, la dernière séance et les rappels — pas l’humeur quotidienne.',
+          bullet6: 'La loi marocaine 09-08 s’applique. Déclaration CNDP : [numéro CNDP]. Hébergement : [pays et prestataire]. Responsable du traitement : [nom du responsable].',
+          bullet7: 'Droits d’accès, de rectification, d’exportation et de suppression. Le consentement peut être retiré à tout moment dans l’application ou par e-mail à smileandcompany.pro@gmail.com.',
+          legalNote: 'Contact : smileandcompany.pro@gmail.com. La case de consentement à la recherche est désactivée pour le moment et ne sera pas enregistrée.',
+          askNote: 'Votre réponse autorise ou refuse la création et l’utilisation du compte de l’adolescent. Le lien de confirmation est personnel et à usage unique.',
+          allow: 'J\u2019autorise',
+          refuse: 'Je refuse',
+          sending: 'Envoi\u2026',
+          refuseTitle: 'Refuser l\u2019accès à DOSE ?',
+          refuseBody: 'Le compte de l\u2019adolescent restera inactif. Ce lien ne pourra plus être utilisé : votre réponse est définitive.',
+          refuseYes: 'Oui, je refuse',
+          back: 'Revenir',
+          yesTitle: 'Merci, c\u2019est confirmé',
+          yesBody: 'Le compte est activé. L\u2019adolescent peut continuer dans l\u2019application. Vous pouvez fermer cette page.',
+          noTitle: 'Votre refus est enregistré',
+          noBody: 'Le compte de l\u2019adolescent reste inactif et DOSE ne collecte aucune donnée sur ses habitudes. Vous pouvez fermer cette page.',
+          invalidTitle: 'Ce lien ne fonctionne plus',
+          invalidBody: 'Il est inconnu, expiré ou déjà utilisé. Si vous n\u2019avez pas encore répondu, contactez l\u2019adolescent ou l\u2019équipe DOSE.',
+          errorNetwork: 'Connexion impossible. Vérifiez votre réseau et réessayez.',
+          errorGeneric: 'Une erreur est survenue. Réessayez dans un instant.'
+        },
+        en: {
+          pageTitle: 'DOSE – Parent or guardian confirmation',
+          askTitle: 'A teenager would like to use DOSE',
+          askLead: 'A teenager under 18 has created a DOSE account and gave your contact details. Their account stays inactive until you reply.',
+          childPseudoLabel: 'Teenager’s nickname: {pseudo}',
+          allowHeading: 'What you are agreeing to',
+          bullet1: 'Data collected: nickname, month and year of birth, teenager and guardian email addresses, questionnaire answers, brushing habits, self-reported mood and sweets consumption.',
+          bullet2: 'DOSE helps track oral-health habits. Its score is indicative: it is not a diagnosis, and the app does not diagnose any condition.',
+          bullet3: 'Activity data is linked to a random identifier. Identity information is stored separately and protected.',
+          bullet4: 'Excluded: advertising, chat, public profiles, location tracking and sale of data.',
+          bullet5: 'No sharing with a dentist unless the teenager enters a practice code and gives separate consent. The dentist may then see the score and its trend, brushing from the last 7 days, habits from the last 8 weeks, the last session and reminders — not daily mood.',
+          bullet6: 'Moroccan Law 09-08 applies. CNDP filing: [CNDP number]. Hosting: [country and provider]. Data controller: [controller name].',
+          bullet7: 'Rights to access, rectify, export and delete data. Consent may be withdrawn at any time in the app or by email to smileandcompany.pro@gmail.com.',
+          legalNote: 'Contact: smileandcompany.pro@gmail.com. Research consent is disabled for now and will not be recorded.',
+          askNote: 'Your answer authorizes or declines creation and use of the teenager’s account. This personal confirmation link is single-use.',
+          allow: 'I agree',
+          refuse: 'I decline',
+          sending: 'Sending\u2026',
+          refuseTitle: 'Decline access to DOSE?',
+          refuseBody: 'The teenager\u2019s account will stay inactive. This link can no longer be used: your answer is final.',
+          refuseYes: 'Yes, I decline',
+          back: 'Go back',
+          yesTitle: 'Thank you, it\u2019s confirmed',
+          yesBody: 'The account is now active. The teenager can continue in the app. You can close this page.',
+          noTitle: 'Your refusal is recorded',
+          noBody: 'The teenager\u2019s account stays inactive and DOSE collects no data about their habits. You can close this page.',
+          invalidTitle: 'This link no longer works',
+          invalidBody: 'It is unknown, expired or already used. If you have not replied yet, please contact the teenager or the DOSE team.',
+          errorNetwork: 'Could not connect. Check your network and try again.',
+          errorGeneric: 'Something went wrong. Please try again in a moment.'
+        },
+        ar: {
+          pageTitle: 'DOSE – تأكيد أحد الوالدين أو وليّ الأمر',
+          askTitle: 'مراهق يرغب في استخدام DOSE',
+          askLead: 'أنشأ مراهق دون 18 سنة حسابًا في DOSE وذكر وسيلة الاتصال بك. سيبقى حسابه غير مفعّل حتى تجيب.',
+          childPseudoLabel: 'الاسم المستعار للمراهق: {pseudo}',
+          allowHeading: 'ما الذي توافق عليه',
+          bullet1: 'البيانات المجمعة: الاسم المستعار، شهر وسنة الميلاد، البريد الإلكتروني للمراهق والولي، إجابات الاستبيان، عادات تنظيف الأسنان، المزاج المصرّح به واستهلاك الحلويات.',
+          bullet2: 'يساعد DOSE على متابعة عادات صحة الفم والأسنان. النتيجة إرشادية وليست تشخيصًا، ولا يشخّص التطبيق أي حالة.',
+          bullet3: 'ترتبط بيانات النشاط بمعرّف عشوائي. تُحفظ معلومات الهوية بشكل منفصل ومحمية.',
+          bullet4: 'لا إعلانات ولا دردشة ولا ملف عام ولا تتبع للموقع ولا بيع للبيانات.',
+          bullet5: 'لا تُشارك البيانات مع طبيب الأسنان إلا بعد إدخال المراهق رمز العيادة وموافقته بشكل منفصل. يمكن للطبيب حينها الاطلاع على النتيجة وتطورها، وتنظيف الأسنان خلال آخر 7 أيام، والعادات خلال آخر 8 أسابيع، وآخر جلسة والتذكيرات — دون المزاج اليومي.',
+          bullet6: 'يُطبق القانون المغربي 09-08. تصريح CNDP: [رقم CNDP]. الاستضافة: [البلد ومقدم الخدمة]. المسؤول عن المعالجة: [اسم المسؤول].',
+          bullet7: 'حقوق الاطلاع والتصحيح والتصدير والحذف. يمكن سحب الموافقة في أي وقت من التطبيق أو عبر البريد: smileandcompany.pro@gmail.com.',
+          legalNote: 'للتواصل: smileandcompany.pro@gmail.com. خيار الموافقة على البحث معطل حاليًا ولن يتم تسجيله.',
+          askNote: 'تسمح إجابتك بإنشاء حساب المراهق واستخدامه أو ترفض ذلك. رابط التأكيد شخصي ويُستخدم مرة واحدة فقط.',
+          allow: 'أوافق',
+          refuse: 'أرفض',
+          sending: 'جارٍ الإرسال…',
+          refuseTitle: 'هل ترفض وصول المراهق إلى DOSE؟',
+          refuseBody: 'سيبقى حساب المراهق غير مفعّل. لن يمكن استخدام هذا الرابط مرة أخرى، فجوابك نهائي.',
+          refuseYes: 'نعم، أرفض',
+          back: 'رجوع',
+          yesTitle: 'شكرًا، تم التأكيد',
+          yesBody: 'تم تفعيل الحساب. يمكن للمراهق المتابعة في التطبيق. يمكنك إغلاق هذه الصفحة.',
+          noTitle: 'تم تسجيل رفضك',
+          noBody: 'يبقى حساب المراهق غير مفعّل ولا تجمع DOSE أي بيانات عن عاداته. يمكنك إغلاق هذه الصفحة.',
+          invalidTitle: 'هذا الرابط لم يعد صالحًا',
+          invalidBody: 'الرابط غير معروف أو منتهي الصلاحية أو سبق استخدامه. إن لم تكن قد أجبت بعد، تواصل مع المراهق أو مع فريق DOSE.',
+          errorNetwork: 'تعذّر الاتصال. تحقّق من الشبكة وأعد المحاولة.',
+          errorGeneric: 'حدث خطأ. أعد المحاولة بعد قليل.'
+        }
+      };
+      var LANGS = ['ar', 'fr', 'en'];
+
+      // --- Jeton : lu une fois dans l'adresse, puis retiré de la barre d'adresse et de l'historique.
+      var params = new URLSearchParams(window.location.search);
+      var token = (params.get('token') || '').trim();
+      var urlLang = params.get('lang');
+      try {
+        window.history.replaceState(null, '', window.location.pathname);
+      } catch (e) { /* sans importance */ }
+
+      // --- Langue : ?lang= dans le lien, sinon langue du navigateur, sinon français.
+      function pickLang() {
+        if (LANGS.indexOf(urlLang) !== -1) { return urlLang; }
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fr'];
+        for (var i = 0; i < prefs.length; i++) {
+          var code = String(prefs[i]).slice(0, 2).toLowerCase();
+          if (LANGS.indexOf(code) !== -1) { return code; }
+        }
+        return 'fr';
+      }
+
+      var lang = pickLang();
+      var state = token ? 'ask' : 'invalid';
+      var pseudonym = '…';
+      var busy = false;
+      var lastError = null; // clé de texte affichée dans l'alerte de l'écran courant
+
+      function t(key) { return STRINGS[lang][key]; }
+
+      function $(sel) { return document.querySelector(sel); }
+      function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+      function applyLang() {
+        var html = document.documentElement;
+        html.lang = lang;
+        html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = t('pageTitle');
+        all('[data-i18n]').forEach(function (el) {
+          // Pendant l'envoi, le bouton garde son libellé « Envoi… ».
+          if (busy && el.dataset.busy === '1') { return; }
+          var value = t(el.getAttribute('data-i18n'));
+          el.textContent = value.replace('{pseudo}', pseudonym);
+        });
+        all('.langs button').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+        });
+        renderError();
+      }
+
+      function renderError() {
+        var box = state === 'confirmRefuse' ? $('#refuseError') : $('#askError');
+        all('.alert').forEach(function (a) { a.hidden = true; a.textContent = ''; });
+        if (lastError) {
+          box.textContent = t(lastError);
+          box.hidden = false;
+        }
+      }
+
+      function show(next, moveFocus) {
+        state = next;
+        lastError = null;
+        all('[data-state]').forEach(function (s) { s.hidden = s.getAttribute('data-state') !== next; });
+        renderError();
+        if (moveFocus) {
+          var h = $('[data-state="' + next + '"] h1');
+          if (h) { h.focus(); }
+        }
+      }
+
+      function setBusy(on, activeBtn) {
+        busy = on;
+        all('.btn').forEach(function (b) {
+          b.disabled = on;
+          b.removeAttribute('data-busy');
+        });
+        if (on && activeBtn) {
+          activeBtn.dataset.busy = '1';
+          activeBtn.textContent = t('sending');
+        } else {
+          applyLang();
+        }
+      }
+
+      function submit(granted, btn) {
+        if (busy || !token) { return; }
+        lastError = null;
+        renderError();
+        setBusy(true, btn);
+        fetch(API_BASE + '/guardian/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ token: token, granted: granted })
+        }).then(function (res) {
+          if (res.ok) {
+            token = '';
+            setBusy(false);
+            show(granted ? 'doneYes' : 'doneNo', true);
+            return;
+          }
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            var code = body && body.code;
+            setBusy(false);
+            if (res.status === 410 || res.status === 400 || code === 'GUARDIAN_TOKEN_INVALID') {
+              token = '';
+              show('invalid', true);
+            } else {
+              lastError = 'errorGeneric';
+              renderError();
+            }
+          });
+        }).catch(function () {
+          setBusy(false);
+          lastError = 'errorNetwork';
+          renderError();
+        });
+      }
+
+      // --- Évènements
+      all('.langs button').forEach(function (b) {
+        b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); applyLang(); });
+      });
+      $('#allowBtn').addEventListener('click', function () { submit(true, this); });
+      $('#refuseBtn').addEventListener('click', function () { show('confirmRefuse', true); });
+      $('#refuseYesBtn').addEventListener('click', function () { submit(false, this); });
+      $('#backBtn').addEventListener('click', function () { show('ask', true); });
+
+      show(state, false);
+      applyLang();
+      if (token) {
+        fetch(API_BASE + '/guardian/preview?token=' + encodeURIComponent(token), {
+          headers: { 'Accept': 'application/json' }
+        }).then(function (res) {
+          if (!res.ok) {
+            token = '';
+            show('invalid', true);
+            return null;
+          }
+          return res.json();
+        }).then(function (body) {
+          if (body && body.pseudonym) {
+            pseudonym = body.pseudonym;
+            applyLang();
+          }
+        }).catch(function () {
+          lastError = 'errorNetwork';
+          renderError();
+        });
+      }
+    })();
+</script>
+</body>
+</html>
